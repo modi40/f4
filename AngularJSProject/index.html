@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html ng-app="studentApp">
+
+<head>
+    <title>Student Registration</title>
+
+    <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
+
+    <style>
+        body{
+            font-family: Arial;
+            background:#f2f2f2;
+        }
+
+        .container{
+            width:400px;
+            margin:auto;
+            background:white;
+            padding:20px;
+            margin-top:50px;
+            border-radius:10px;
+        }
+
+        input,button{
+            width:100%;
+            padding:10px;
+            margin-top:10px;
+        }
+
+        button{
+            background:blue;
+            color:white;
+            border:none;
+        }
+
+        span{
+            color:red;
+        }
+
+        h2,h3{
+            text-align:center;
+        }
+
+        .box{
+            background:#eeeeee;
+            padding:15px;
+            margin-top:20px;
+        }
+    </style>
+</head>
+
+<body ng-controller="studentController">
+
+    <div class="container">
+
+        <h2 ng-show="hour < 12">Good Morning</h2>
+
+        <h2 ng-show="hour >= 12 && hour < 17">Good Afternoon</h2>
+
+        <h2 ng-show="hour >= 17">Good Evening</h2>
+
+        <form name="studentForm" ng-submit="register()">
+
+            First Name:
+            <input type="text"
+                   name="fname"
+                   ng-model="student.fname"
+                   ng-pattern="/^[A-Za-z]+$/"
+                   required>
+
+            <span ng-show="studentForm.fname.$dirty && studentForm.fname.$invalid">
+                Only alphabets allowed
+            </span>
+
+            <br><br>
+
+            Last Name:
+            <input type="text"
+                   name="lname"
+                   ng-model="student.lname"
+                   ng-pattern="/^[A-Za-z]+$/"
+                   required>
+
+            <span ng-show="studentForm.lname.$dirty && studentForm.lname.$invalid">
+                Only alphabets allowed
+            </span>
+
+            <br><br>
+
+            Age:
+            <input type="number"
+                   name="age"
+                   ng-model="student.age"
+                   min="18"
+                   max="50"
+                   required>
+
+            <span ng-show="studentForm.age.$dirty && studentForm.age.$invalid">
+                Age should be between 18 to 50
+            </span>
+
+            <br><br>
+
+            <button type="submit">Register</button>
+
+        </form>
+
+        <h3>{{message}}</h3>
+
+        <button type="button" ng-click="loadData()">
+            Load Data
+        </button>
+
+        <div class="box" ng-show="studentData">
+
+            <p><b>First Name:</b> {{studentData.fname}}</p>
+
+            <p><b>Last Name:</b> {{studentData.lname}}</p>
+
+            <p><b>Age:</b> {{studentData.age}}</p>
+
+        </div>
+
+    </div>
+
+    <script>
+
+        var app = angular.module("studentApp", []);
+
+        app.controller("studentController", function($scope, $http){
+
+            $scope.hour = new Date().getHours();
+
+            $scope.student = {};
+
+            $scope.studentData = null;
+
+            $scope.register = function(){
+
+                if($scope.studentForm.$valid){
+
+                    $scope.message = "Registration Successful";
+
+                }
+                else{
+
+                    $scope.message = "Invalid Form Data";
+
+                }
+
+            };
+
+            $scope.loadData = function(){
+
+                $scope.studentData = {
+
+                    fname : $scope.student.fname,
+                    lname : $scope.student.lname,
+                    age : $scope.student.age
+
+                };
+
+            };
+
+        });
+
+    </script>
+
+</body>
+
+</html>
